@@ -1,0 +1,3270 @@
+#Introduction to ES6
+1. Write a program to demonstrate the different variable scope in ES6.
+Steps:
+Open VS Code or any browser console / Node.js terminal
+Create a new file → practical1.js
+Paste the code below
+function testScope() {
+  var a = 10;
+  let b = 20;
+  const c = 30;
+
+  if (true) {
+    var a = 40;      // var is function scoped, so this changes outer 'a'
+    let b = 50;      // block scoped, new variable
+    const c = 60;    // block scoped, new variable
+    console.log("Inside block: ", a, b, c);
+  }
+
+  console.log("Outside block: ", a, b, c);
+}
+
+testScope();
+Run using: node practical1.js
+
+2. Write a program to demonstrate Arrow Function.
+Steps to Execute:
+Create practical2.js
+Paste the code below
+Run: node practical2.js
+// Traditional functions
+function add(a, b) { return a + b; }
+function sub(a, b) { return a - b; }
+function mul(a, b) { return a * b; }
+function div(a, b) { return a / b; }
+
+// Arrow functions (single line)
+const addition = (a, b) => a + b;
+const subtraction = (a, b) => a - b;
+const multiplication = (a, b) => a * b;
+const division = (a, b) => a / b;
+
+// Multi-line arrow function
+const Sum = (a, b) => {
+  console.log("Sum ", a + b);
+};
+
+console.log(add(5, 10));
+console.log("Addition is: ", addition(5, 10));
+console.log("Subtraction is: ", subtraction(10, 6));
+console.log("Multiplication is: ", multiplication(5, 10));
+console.log("Division is: ", division(5, 10));
+Sum(5, 10);
+
+3. Write a program to demonstrate Template Literals.
+Steps to Execute:
+Create practical3.js
+Paste the code below
+Run: node practical3.js
+const name = "Maanya";
+const age = 21;
+const message = `Hello, My Name is ${name} and I am ${age} years old`;
+console.log(message);
+4. Write a program to perform destructuring of Array, Object and Function Parameters.
+Steps to Execute:
+Create practical4.js
+Paste the code below
+Run: node practical4.js
+// Object Destructuring
+const person = { name: 'Maanya', age: 21 };
+const { name, age } = person;
+console.log("Name: ", name);
+console.log("Age: ", age);
+// Array Destructuring
+const numbers = [1, 2, 3];
+const [first, second] = numbers;
+console.log("First: ", first);
+console.log("Second: ", second);
+// Destructuring in Function Parameters
+const user = {
+  name: "Maanya Harish Mendon",
+  age: 21,
+  location: "Mumbai"
+};
+const getUserInfo = ({ name, age }) => `Name: ${name}, Age: ${age}`;
+console.log(getUserInfo(user));
+5. Write a program to demonstrate Spread and Rest Operator.
+Steps to Execute:
+Create practical5.js
+Paste the code below
+Run: node practical5.js
+// Spread Operator - combining arrays
+const arr1 = [1, 2];
+const arr2 = [3, 4];
+const combined = [...arr1, ...arr2];
+console.log(combined);
+
+// Rest Operator - collecting remaining elements
+const [first, second, ...rest] = [1, 2, 3, 4, 5];
+console.log(first);
+console.log(second);
+console.log(rest);
+6. Write a program to demonstrate Asynchronous Programming with Promises.
+Steps to Execute:
+Create practical6.js
+Paste the code below
+Run: node practical6.js
+let myPromise = new Promise((resolve, reject) => {
+  let success = true;  // Change to false to test rejection
+
+  if (success) {
+    resolve("Task Completed Successfully");
+  } else {
+    reject("Task Failed");
+  }
+});
+
+myPromise
+  .then((message) => {
+    console.log(message);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+
+#Introduction to React JS
+npx create-react-app my-app
+cd my-app
+npm start
+1. Write a program to demonstrate Functional Components.
+Steps:
+Inside my-app/src/, create a new file → Greetings.js
+Replace the contents of App.js with the code below
+Save both files → browser auto-refreshes
+Greetings.js
+const greeting = () => {
+  return <h1>Hello! Welcome to React JS</h1>
+}
+export default greeting;
+App.js:
+import Greet from './Greetings';
+
+function App() {
+  return <Greet />;
+}
+
+export default App;
+2. Write a program to demonstrate Functional Components using Props.
+Steps:
+Create/update Greetings.js in src/
+Update App.js
+Save → browser refreshes
+Greetings.js:
+function greetings(props) {
+  return <h2>Hello {props.name}, Welcome to React JS</h2>
+}
+export default greetings;
+App.js:
+import Greet from './Greetings';
+function App() {
+  return (
+    <div>
+      <Greet name="Alice" />
+      <Greet name="Bob" />
+    </div>
+  );
+}
+export default App;
+3. Write a program to create Product Flash Cards using Functional Components and Props.
+Steps:
+Create Profile.js in src/
+Update App.js
+Save → browser refreshes
+Profile.js:
+function profile({ name, price, qty }) {
+  return (
+    <div style={{ border: "1px solid gray", padding: "10px", width: "250px" }}>
+      <h3>{name}</h3>
+      <p>Price: {price}</p>
+      <p>Quantity: {qty}</p>
+    </div>
+  );
+}
+export default profile;
+App.js:
+import Profile from './Profile';
+function App() {
+  return (
+    <div style={{ display: "flex", gap: "20px", margin: "20px" }}>
+      <Profile name="Apple" price="$2000" qty="50" />
+      <Profile name="Samsung" price="$1500" qty="100" />
+    </div>
+  );
+}
+export default App;
+4. Building a "User Profile Card" Using Functional Components and Props.
+Steps:
+Update Profile.js in src/
+Update App.js
+Save → browser refreshes
+Profile.js:
+function Profile({ name, price, qty, imageUrl }) {
+  return (
+    <div style={{
+      border: "1px solid gray",
+      padding: "10px",
+      width: "250px",
+      textAlign: "center",
+      borderRadius: "20px"
+    }}>
+      <img
+        src={imageUrl}
+        alt={name}
+        style={{
+          width: "100%",
+          height: "150px",
+          objectFit: "contain"
+        }}
+      />
+      <h3>{name}</h3>
+      <p>Price: {price}</p>
+      <p>Quantity: {qty}</p>
+    </div>
+  );
+}
+
+export default Profile;
+
+App.js:
+import Profile from './Profile';
+
+function App() {
+  return (
+    <div style={{ display: "flex", gap: "20px", margin: "20px", borderRadius: "20px" }}>
+      <Profile
+        imageUrl="https://iplanet.one/cdn/shop/files/iPhone_15_Green_PDP_Image_Position-1__en-IN_f64078c4-ca4a-4ca2-8e29-f9b24fe7ccab.jpg?v=1695428708&width=823"
+        name="Apple"
+        price="$2000"
+        qty="50"
+      />
+      <Profile
+        name="Samsung"
+        price="$1500"
+        qty="100"
+        imageUrl="https://www.designinfo.in/wp-content/uploads/2024/01/Samsung-Galaxy-S24-Ultra-256GB-Titanium-Violet-3.webp"
+      />
+    </div>
+  );
+}
+export default App;
+
+#React JS Event Handling and Hooks
+npx create-react-app my-app
+cd my-app
+1. Write a React Application that performs Event Handling.
+Steps:
+Create src/components/buttonclick.js
+Update src/App.js
+Run npm start
+buttonclick.js:
+function ButtonClick() {
+  function handleClick() {
+    alert('Button was clicked!');
+  }
+
+  return (
+    <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <button
+        onClick={handleClick}
+        style={{
+          padding: '10px 20px',
+          fontSize: '16px',
+          backgroundColor: '#007BFF',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer'
+        }}
+      >
+        Click Me
+      </button>
+    </div>
+  );
+}
+export default ButtonClick;
+App.js:
+import './App.css';
+import ButtonClick from './components/buttonclick';
+
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>Event Handle in React</h1>
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
+        <ButtonClick />
+      </div>
+    </div>
+  );
+}
+
+export default App;
+2.Write a program to create Counter App using Functional Components using usestate.
+Steps:
+Create src/components/counter.js
+Update App.js
+counter.js:
+import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <h2>Counter: {count}</h2>
+      <button onClick={() => setCount(count + 1)} style={{ margin: '5px', padding: '8px 16px' }}>Increment</button>
+      <button onClick={() => setCount(count - 1)} style={{ margin: '5px', padding: '8px 16px' }}>Decrement</button>
+      <button onClick={() => setCount(0)} style={{ margin: '5px', padding: '8px 16px' }}>Reset</button>
+    </div>
+  );
+}
+export default Counter;
+App.js:
+import './App.css';
+import Counter from './components/counter';
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>Counter App</h1>
+      <Counter />
+    </div>
+  );
+}
+export default App;
+
+3. Write a program to take input from the user and display it on the screen.
+Steps:
+Create src/components/TextInput.js
+Update App.js
+TextInput.js:
+import { useState } from 'react';
+
+function TextInput() {
+  const [text, setText] = useState('');
+
+  return (
+    <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <input
+        type="text"
+        placeholder="Type something..."
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        style={{ padding: '8px', fontSize: '16px', width: '300px' }}
+      />
+      <p style={{ fontSize: '18px', marginTop: '10px' }}>You typed: <strong>{text}</strong></p>
+    </div>
+  );
+}
+
+export default TextInput;
+App.js:
+import './App.css';
+import TextInput from './components/TextInput';
+
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>User Input Display</h1>
+      <TextInput />
+    </div>
+  );
+}
+
+export default App;
+
+ 4. Build a React application that includes a component with a button. Implement an event handler that changes the button's text when clicked.
+Steps:
+Create src/components/ToggleVisibility.js
+Update App.js
+ToggleVisibility.js:
+import { useState } from 'react';
+
+function ToggleVisibility() {
+  const [btnText, setBtnText] = useState('Click Me');
+
+  const handleClick = () => {
+    setBtnText(btnText === 'Click Me' ? 'Clicked!' : 'Click Me');
+  };
+
+  return (
+    <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <button
+        onClick={handleClick}
+        style={{
+          padding: '10px 20px',
+          fontSize: '16px',
+          backgroundColor: '#28a745',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer'
+        }}
+      >
+        {btnText}
+      </button>
+    </div>
+  );
+}
+
+export default ToggleVisibility;
+App.js:
+import './App.css';
+import ToggleVisibility from './components/ToggleVisibility';
+
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>Toggle Button Text</h1>
+      <ToggleVisibility />
+    </div>
+  );
+}
+
+export default App;
+
+5. Create a React component with an array of items and a button, when clicked, adds a new item to the array and updates the displayed list.
+Steps:
+Create src/components/ItemList.js
+Update App.js
+ItemList.js:
+import { useState } from 'react';
+
+function ItemList() {
+  const [items, setItems] = useState(['Item 1', 'Item 2', 'Item 3']);
+
+  const addItem = () => {
+    setItems([...items, `Item ${items.length + 1}`]);
+  };
+
+  return (
+    <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <button
+        onClick={addItem}
+        style={{ padding: '8px 16px', fontSize: '16px', marginBottom: '10px' }}
+      >
+        Add Item
+      </button>
+      <ul style={{ listStyle: 'none', padding: 0 }}>
+        {items.map((item, index) => (
+          <li key={index} style={{ fontSize: '18px', margin: '4px' }}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default ItemList;
+App.js:
+import './App.css';
+import ItemList from './components/ItemList';
+
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>Dynamic Item List</h1>
+      <ItemList />
+    </div>
+  );
+}
+
+export default App;
+
+6. Write a program that updates the document title whenever count changes.
+Steps:
+Create src/components/CounterWithEffect.js
+Update App.js
+CounterWithEffect.js:
+import { useState, useEffect } from 'react';
+
+function CounterWithEffect() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    document.title = `Count: ${count}`;
+  }, [count]);
+
+  return (
+    <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <h2>Count: {count}</h2>
+      <button onClick={() => setCount(count + 1)} style={{ margin: '5px', padding: '8px 16px' }}>Increment</button>
+      <button onClick={() => setCount(count - 1)} style={{ margin: '5px', padding: '8px 16px' }}>Decrement</button>
+      <button onClick={() => setCount(0)} style={{ margin: '5px', padding: '8px 16px' }}>Reset</button>
+    </div>
+  );
+}
+
+export default CounterWithEffect;
+App.js:
+import './App.css';
+import CounterWithEffect from './components/CounterWithEffect';
+
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>Counter with useEffect</h1>
+      <CounterWithEffect />
+    </div>
+  );
+}
+export default App;
+
+7. Write a program that displays your name and add three buttons Red, Green and Blue, change the color of the text once the button is clicked.
+Steps:
+Create src/components/ColorChange.js
+Update App.js
+ColorChange.js:
+import { useState } from 'react';
+function ColorChange() {
+  const [color, setColor] = useState('black');
+  return (
+    <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <h1 style={{ color: color }}>Maanya Mendon</h1>
+      <button onClick={() => setColor('red')} style={{ margin: '5px', padding: '8px 16px', backgroundColor: 'red', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Red</button>
+      <button onClick={() => setColor('green')} style={{ margin: '5px', padding: '8px 16px', backgroundColor: 'green', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Green</button>
+      <button onClick={() => setColor('blue')} style={{ margin: '5px', padding: '8px 16px', backgroundColor: 'blue', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Blue</button>
+    </div>
+  );
+}
+export default ColorChange;
+App.js:
+import './App.css';
+import ColorChange from './components/ColorChange';
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>Color Changer</h1>
+      <ColorChange />
+    </div>
+  );
+}
+export default App;
+Property, UseContext, Custom Hooks and Routing
+1. Write a program to demonstrate prop drilling. 
+Steps:
+Open terminal, create a React app:
+npx create-react-app practical1
+cd practical1
+Inside src, create a folder called component
+Create these 3 files inside src/component/:
+Panel.js
+import React from "react";
+import Form from "./Form";
+
+function Panel() {
+  const panelStyle = {
+    backgroundColor: "#2c3e50",
+    color: "white",
+    padding: "20px",
+    borderRadius: "10px",
+    textAlign: "center"
+  };
+  const panelData = "Data from Panel";
+  return (
+    <div style={panelStyle}>
+      <h2>Panel Component</h2>
+      <Form data={panelData} />
+    </div>
+  );
+}
+export default Panel;
+Form.js
+import React from "react";
+import Button from "./Button";
+
+function Form({ data }) {
+  const formStyle = {
+    backgroundColor: "#ecf0f1",
+    color: "black",
+    padding: "20px",
+    borderRadius: "10px",
+    textAlign: "center",
+    marginTop: "10px"
+  };
+  return (
+    <div style={formStyle}>
+      <h2>Form Component</h2>
+      <Button receivedData={data} />
+    </div>
+  );
+}
+export default Form;
+Button.js
+import React from "react";
+
+function Button({ receivedData }) {
+  const buttonStyle = {
+    backgroundColor: "#27ae60",
+    color: "white",
+    border: "none",
+    padding: "10px 20px",
+    borderRadius: "5px",
+    cursor: "pointer",
+    fontSize: "14px"
+  };
+  return (
+    <button style={buttonStyle} onClick={() => alert(receivedData)}>
+      Button Clicked
+    </button>
+  );
+}
+export default Button;
+App.js 
+import './App.css';
+import Panel from './component/Panel';
+
+function App() {
+  return (
+    <div>
+      <h1 style={{ textAlign: 'center', marginTop: '20px' }}>Components</h1>
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
+        <Panel />
+      </div>
+    </div>
+  );
+}
+export default App;
+2. Write a program to demonstrate the use of context hooks. 
+DataContext.js
+import { createContext } from "react";
+const DataContext = createContext();
+export default DataContext;
+Button.js
+import { useContext } from "react";
+import DataContext from "./DataContext";
+
+function Button() {
+  const receivedData = useContext(DataContext);
+  const buttonStyle = {
+    backgroundColor: "#27ae60",
+    color: "white",
+    border: "none",
+    padding: "10px 20px",
+    borderRadius: "5px",
+    cursor: "pointer",
+    fontSize: "16px"
+  };
+  return (
+    <button style={buttonStyle} onClick={() => alert(receivedData)}>
+      Button Clicked
+    </button>
+  );
+}
+export default Button;
+Form.js
+import Button from "./Button";
+
+function Form() {
+  const formStyle = {
+    backgroundColor: "#ecf0f1",
+    color: "black",
+    padding: "20px",
+    borderRadius: "10px",
+    textAlign: "center",
+    marginTop: "10px"
+  };
+  return (
+    <div style={formStyle}>
+      <h2>Form Component</h2>
+      <Button />
+    </div>
+  );
+}
+export default Form;
+Panel.js
+import Form from "./Form";
+import DataContext from "./DataContext";
+
+function Panel() {
+  const panelStyle = {
+    backgroundColor: "#2c3e50",
+    color: "white",
+    padding: "20px",
+    borderRadius: "10px",
+    textAlign: "center"
+  };
+  const panelData = "Data from Panel";
+  return (
+    <DataContext.Provider value={panelData}>
+      <div style={panelStyle}>
+        <h2>Panel Component</h2>
+        <Form />
+      </div>
+    </DataContext.Provider>
+  );
+}
+export default Panel;
+App.js
+import './App.css';
+import Panel from './component/Panel';
+
+function App() {
+  return <Panel />;
+}
+export default App;
+
+3. Write a program to demonstrate custom hooks.
+Create src/component/ folder and add these 2 files:
+3_useInput.js
+import { useState } from "react";
+
+function useInput() {
+  const [value, setValue] = useState("");
+  const [displayText, setDisplayText] = useState("");
+
+  const handleChange = (e) => {
+    setValue(e.target.value);
+  };
+
+  const handleSubmit = () => {
+    setDisplayText(value);
+  };
+
+  return { value, handleChange, displayText, handleSubmit };
+}
+export default useInput;
+3_InputComponent.js
+import React from "react";
+import useInput from "./3_useInput";
+
+function InputComponent() {
+  const { value, handleChange, displayText, handleSubmit } = useInput();
+  return (
+    <div style={{ textAlign: "center", marginTop: "20px" }}>
+      <input
+        type="text"
+        value={value}
+        onChange={handleChange}
+        placeholder="Enter text"
+      />
+      <button onClick={handleSubmit}>Submit</button>
+      <h3 style={{ marginTop: "20px", color: "#2ecc71" }}>{displayText}</h3>
+    </div>
+  );
+}
+export default InputComponent;
+App.js
+import './App.css';
+import InputComponent from './component/3_InputComponent';
+
+function App() {
+  return (
+    <div className="App">
+      <h1>Custom Hook</h1>
+      <InputComponent />
+    </div>
+  );
+}
+export default App;
+
+4. Write a program to fetch data from the API and display any field from the API using custom hook.
+Create src/component/ folder
+4_useFetch.js
+import { useState, useEffect } from 'react';
+
+function useFetch(url) {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    fetch(url)
+      .then(response => response.json())
+      .then((data) => setData(data))
+      .catch(error => console.error('Error fetching data:', error));
+  }, [url]);
+
+  return { data };
+}
+export default useFetch;
+4_Users.js
+import React, { useState } from "react";
+import useFetch from "./4_useFetch";
+
+function Users() {
+  const { data } = useFetch("https://jsonplaceholder.typicode.com/users");
+  const [btnText, setBtnText] = useState("Show Users");
+  const [showUsers, setShowUsers] = useState(false);
+
+  const handleClick = () => {
+    setBtnText("Users Loaded");
+    setShowUsers(true);
+  };
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "20px" }}>
+      <button onClick={handleClick}>{btnText}</button>
+      {showUsers && data && (
+        <ul style={{ listStyle: "none", marginTop: "20px" }}>
+          {data.map((user) => (
+            <li key={user.id}>{user.name}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+export default Users;
+App.js
+import React from "react";
+import Users from "./component/4_Users";
+
+function App() {
+  return (
+    <div className="App">
+      <h1>Fetch Users Example</h1>
+      <Users />
+    </div>
+  );
+}
+export default App;
+
+5. Write a program to perform React Routing.
+npm install react-router-dom
+src/component/
+5_Home.js
+function Home() {
+  return (
+    <div>
+      <h2>Welcome to TechNova Solutions</h2>
+      <p>TechNova Solutions is a leading IT company providing innovative software development, web applications, and digital solutions for businesses.</p>
+      <p>Our mission is to deliver high-quality technology services that help organizations grow in the digital world.</p>
+    </div>
+  );
+}
+export default Home;
+5_About.js
+function About() {
+  return (
+    <div>
+      <h2>About Our Company</h2>
+      <p>TechNova Solutions was established in 2018 and specializes in web development, cloud solutions, and enterprise software.</p>
+      <p>Our team consists of skilled developers, designers, and technology experts who focus on building modern and scalable applications.</p>
+    </div>
+  );
+}
+export default About;
+5_Contact.js
+function Contact() {
+  return (
+    <div>
+      <h2>Contact Us</h2>
+      <p>Email: info@technovasolutions.com</p>
+      <p>Phone: +91 9876543210</p>
+      <p>Address: Mumbai, India</p>
+    </div>
+  );
+}
+export default Contact;
+App.js
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./component/5_Home";
+import About from "./component/5_About";
+import Contact from "./component/5_Contact";
+import "./App.css";
+
+function App() {
+  return (
+    <div>
+      <header className="navbar">
+        <h1>TechNova Solutions</h1>
+        <nav>
+          <Link to="/">Home</Link>
+          <Link to="/about">About Us</Link>
+          <Link to="/contact">Contact</Link>
+        </nav>
+      </header>
+      <div className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </div>
+    </div>
+  );
+}
+export default App;
+src/index.js
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import { BrowserRouter } from "react-router-dom";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+src/App.css
+body {
+  margin: 0;
+  font-family: Arial;
+}
+.navbar {
+  background-color: #2c3e50;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover {
+  color: yellow;
+}
+.container {
+  padding: 30px;
+  text-align: center;
+}
+Assignment 5 — Node JS Basics
+1. Write a program to demonstrate call back function.
+callback.js
+function multiply(a, b, callback) {
+  var result = a * b;
+  callback(result);
+}
+
+function output(multi) {
+  console.log("I am a output function");
+  console.log("Multiplication of the provided inputs are : " + multi);
+}
+
+function display(display) {
+  console.log("I am a display function");
+  console.log("Multiplication of the provided inputs are : " + display);
+}
+
+multiply(5, 6, output);
+multiply(7, 8, display);
+Run:
+node callback.js
+2. Write a program to demonstrate synchronous programming in Node JS.
+Create a text file `sample.txt` with some content: 
+Hello, this is sample text for synchronous reading.
+sync.js
+var fs = require("fs");
+
+var filedata = fs.readFileSync('sample.txt');
+console.log(filedata.toString());
+console.log("End of program");
+Run: 
+node sync.js
+3. Write a program to demonstrate asynchronous programming in Node JS.
+Create `sample.txt` with content: 
+Hello, this is sample text for asynchronous reading.
+async.js
+var fs = require("fs");
+
+fs.readFile('sample.txt', function(ferr, filedata) {
+  if (ferr)
+    return console.error(ferr);
+  console.log(filedata.toString());
+});
+
+console.log("End of Program execution");
+Run: 
+node async.js
+4. Write a program to demonstrate any one core module of Node JS (fs, http, path, os).
+writefile.js
+var fs = require('fs');
+
+fs.writeFile('testing.txt', 'Hello World', function(err) {
+  if (err) {
+    console.log(err);
+  } else {
+    console.log('write operation complete');
+  }
+});
+Run: 
+node writefile.js
+5.Write a program to demonstrate local modules in Node JS.
+Create a component folder inside:
+Create component/mathOperation.js
+export function add(a, b) {
+  return a + b;
+}
+
+export function sub(a, b) {
+  return a - b;
+}
+
+export function mult(a, b) {
+  return a * b;
+}
+
+export function div(a, b) {
+  return a / b;
+}
+Create app.js
+import { add, sub, mult, div } from "./component/mathOperation.js";
+
+console.log(add(5, 3));
+console.log(sub(5, 3));
+console.log(mult(5, 3));
+console.log(div(6, 3));
+Create package.json
+{
+  "type": "module"
+}
+Run: 
+node app.js
+
+6. Write a program to create a local module mathOperations that performs all mathematical operations.
+Create a component folder:
+Create component/mathOperations.js:
+function add(a, b) {
+  return a + b;
+}
+
+function sub(a, b) {
+  return a - b;
+}
+
+function mult(a, b) {
+  return a * b;
+}
+
+function div(a, b) {
+  return a / b;
+}
+
+module.exports = { add, sub, mult, div };
+Create app.js:
+var math = require('./component/mathOperations');
+
+console.log("Addition:", math.add(5, 3));
+console.log("Subtraction:", math.sub(5, 3));
+console.log("Multiplication:", math.mult(5, 3));
+console.log("Division:", math.div(6, 3));
+Run:
+node app.js
+
+
+6 Node JS Server Creation and Routing
+1. Write a program to create a http server and display messages. Basic HTTP Server
+Create server.js:
+const http = require('http');
+const server = http.createServer((req, res) => {
+  res.writeHead(200, {'Content-Type': 'text/plain'});
+  res.end('Hello! This is my first HTTP server.');
+});
+server.listen(3000, () => {
+  console.log('Server running at http://localhost:3000/');
+});
+Run: node server.js
+2. Write a program to create separate index.html page and display the same using node.js
+Serve an HTML File using Node.js
+
+Create index.html:
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Node.js Page</title>
+</head>
+<body>
+  <h1>Welcome to Node.js</h1>
+  <p>This page is displayed using Node.js server.</p>
+</body>
+</html>
+Create server.js
+const http = require('http');
+const fs = require('fs');
+
+const server = http.createServer((req, res) => {
+  fs.readFile('index.html', (err, data) => {
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.write(data);
+    res.end();
+  });
+});
+
+server.listen(4000, () => {
+  console.log("Server running at http://localhost:4000/");
+});
+
+Run: node server.js
+3. Handling Multiple HTTP Requests using Node.js
+server.js
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  if (req.url === '/') {
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.write("<h1>Welcome to Home Page</h1>");
+    res.end();
+  }
+  else if (req.url === '/about') {
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.write("<h1>This is About Page</h1>");
+    res.end();
+  }
+  else if (req.url === '/contact') {
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.write("<h1>This is Contact Page</h1>");
+    res.end();
+  }
+  else {
+    res.writeHead(404, {'Content-Type': 'text/plain'});
+    res.write("Page Not Found");
+    res.end();
+  }
+});
+
+server.listen(3002, () => {
+  console.log("Server running at http://localhost:3002");
+});
+Run: node server.js
+
+Open browser and test these URLs:
+http://localhost:3002/ → Home Page
+http://localhost:3002/about → About Page
+http://localhost:3002/contact → Contact Page
+http://localhost:3002/anything → 404 Page Not Found
+
+4. Multi-Page Website with Navigation using Node.js
+Create index.html:
+<!DOCTYPE html>
+<html>
+<head><title>Home</title></head>
+<body>
+  <h1>Home Page</h1>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/contact">Contact</a>
+  </nav>
+  <p>Welcome to the Home Page.</p>
+</body>
+</html>
+
+Create about.html:
+<!DOCTYPE html>
+<html>
+<head><title>About</title></head>
+<body>
+  <h1>About Page</h1>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/contact">Contact</a>
+  </nav>
+  <p>This is the About Page.</p>
+</body>
+</html>
+
+Create contact.html:
+
+<!DOCTYPE html>
+<html>
+<head><title>Contact</title></head>
+<body>
+  <h1>Contact Page</h1>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/contact">Contact</a>
+  </nav>
+  <p>This is the Contact Page.</p>
+</body>
+</html>
+
+Create server.js:
+
+const http = require('http');
+const fs = require('fs');
+
+const server = http.createServer((req, res) => {
+  if (req.url === '/') {
+    fs.readFile('index.html', (err, data) => {
+      res.writeHead(200, {'Content-Type': 'text/html'});
+      res.end(data);
+    });
+  }
+  else if (req.url === '/about') {
+    fs.readFile('about.html', (err, data) => {
+      res.writeHead(200, {'Content-Type': 'text/html'});
+      res.end(data);
+    });
+  }
+  else if (req.url === '/contact') {
+    fs.readFile('contact.html', (err, data) => {
+      res.writeHead(200, {'Content-Type': 'text/html'});
+      res.end(data);
+    });
+  }
+  else {
+    res.writeHead(404, {'Content-Type': 'text/plain'});
+    res.end('Page Not Found');
+  }
+});
+
+server.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
+Run: node server.js
+5. Multi-Page Website using Node.js Routing
+ Portfolio Multi-Page Website (Home, About, Skills)
+
+Create index.html:
+<!DOCTYPE html>
+<html>
+<head><title>My Portfolio</title></head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About Me</a> |
+    <a href="/skills">Skills</a>
+  </nav>
+  <h2>Personal Information</h2>
+  <p>Name: Maanya Harish Mendon</p>
+  <p>Course: MCA</p>
+  <p>College: TIMSCDR</p>
+  <p>City: Bhayandar East Mumbai</p>
+</body>
+</html>
+
+Create about.html:
+
+<!DOCTYPE html>
+<html>
+<head><title>About Me</title></head>
+<body>
+  <h1>About Me</h1>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About Me</a> |
+    <a href="/skills">Skills</a>
+  </nav>
+  <p>Hello! My name is Maanya.</p>
+  <p>I am a student learning Web Development and Node.js.</p>
+  <p>I am interested in programming, websites, and technology.</p>
+</body>
+</html>
+
+Create skills.html:
+<!DOCTYPE html>
+<html>
+<head><title>My Skills</title></head>
+<body>
+  <h1>My Skills</h1>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About Me</a> |
+    <a href="/skills">Skills</a>
+  </nav>
+  <h3>Technical Skills</h3>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+    <li>Node.js</li>
+    <li>Basic Programming</li>
+  </ul>
+  <h3>Other Skills</h3>
+  <ul>
+    <li>Communication</li>
+    <li>Teamwork</li>
+    <li>Problem Solving</li>
+  </ul>
+</body>
+</html>
+
+Create server.js:
+
+const http = require('http');
+const fs = require('fs');
+
+const server = http.createServer((req, res) => {
+  if (req.url === "/") {
+    fs.readFile("index.html", (err, data) => {
+      res.writeHead(200, {"Content-Type": "text/html"});
+      res.end(data);
+    });
+  }
+  else if (req.url === "/about") {
+    fs.readFile("about.html", (err, data) => {
+      res.writeHead(200, {"Content-Type": "text/html"});
+      res.end(data);
+    });
+  }
+  else if (req.url === "/skills") {
+    fs.readFile("skills.html", (err, data) => {
+      res.writeHead(200, {"Content-Type": "text/html"});
+      res.end(data);
+    });
+  }
+  else {
+    res.writeHead(404, {"Content-Type": "text/plain"});
+    res.end("Page Not Found");
+  }
+});
+
+server.listen(8080, () => {
+  console.log("Server running at http://localhost:8080");
+});
+
+Run: node server.js
+6. Form Handling in Node.js
+Registration Form (Data on Same Page)
+Create server.js:
+const http = require('http');
+const querystring = require('querystring');
+
+const server = http.createServer((req, res) => {
+  if (req.method === 'GET') {
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.write(`
+      <html>
+      <head><title>Registration Form</title>
+      <style>
+        body { font-family: Arial; background:#f2f2f2; text-align:center; }
+        .form-box { width:350px; margin:100px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 0 10px gray; }
+        input { width:90%; padding:10px; margin:8px; }
+        button { padding:10px 20px; background:#28a745; color:white; border:none; cursor:pointer; }
+        button:hover { background:#218838; }
+      </style>
+      </head>
+      <body>
+        <div class="form-box">
+          <h2>Registration Form</h2>
+          <form method="POST">
+            <input type="text" name="name" placeholder="Enter Name"><br>
+            <input type="email" name="email" placeholder="Enter Email"><br>
+            <input type="text" name="city" placeholder="Enter City"><br>
+            <button type="submit">Register</button>
+          </form>
+        </div>
+      </body>
+      </html>
+    `);
+    res.end();
+  }
+  else if (req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      const data = querystring.parse(body);
+      res.writeHead(200, {'Content-Type': 'text/html'});
+      res.write(`
+        <html>
+        <head>
+        <style>
+          body { font-family:Arial; background:#f2f2f2; text-align:center; margin-top:100px; }
+          .result { background:white; padding:20px; width:350px; margin:auto; border-radius:10px; box-shadow:0 0 10px gray; }
+        </style>
+        </head>
+        <body>
+          <div class="result">
+            <h2>Registration Successful</h2>
+            <p><b>Name:</b> ${data.name}</p>
+            <p><b>Email:</b> ${data.email}</p>
+            <p><b>City:</b> ${data.city}</p>
+          </div>
+        </body>
+        </html>
+      `);
+      res.end();
+    });
+  }
+});
+
+server.listen(8080, () => {
+  console.log("Server running at http://localhost:8080");
+});
+Run: node server.js
+7. Registration Form and Display Data on Next Page using Node.js. Student Form (Name & Age, Result on Same Response)
+
+Create server.js:
+const http = require('http');
+const querystring = require('querystring');
+
+const server = http.createServer((req, res) => {
+  if (req.method === 'GET') {
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.write(`
+      <html>
+      <head><title>Student Form</title>
+      <style>
+        body { font-family: Arial; background-color:#f2f2f2; text-align:center; }
+        .form-box { width:350px; margin:100px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 0 10px gray; }
+        input { width:90%; padding:10px; margin:8px; }
+        button { background:#007bff; color:white; border:none; padding:10px 20px; cursor:pointer; }
+        button:hover { background:#0056b3; }
+      </style>
+      </head>
+      <body>
+        <div class="form-box">
+          <h2>Student Form</h2>
+          <form method="POST">
+            <input type="text" name="name" placeholder="Enter Name"><br>
+            <input type="text" name="age" placeholder="Enter Age"><br>
+            <button type="submit">Submit</button>
+          </form>
+        </div>
+      </body>
+      </html>
+    `);
+    res.end();
+  }
+  else if (req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      const data = querystring.parse(body);
+      res.writeHead(200, {'Content-Type': 'text/html'});
+      res.write(`
+        <html>
+        <head>
+        <style>
+          body { font-family:Arial; background:#f2f2f2; text-align:center; margin-top:100px; }
+          .result { background:white; padding:20px; width:300px; margin:auto; border-radius:10px; box-shadow:0 0 10px gray; }
+        </style>
+        </head>
+        <body>
+          <div class="result">
+            <h2>Submitted Information</h2>
+            <p><b>Name:</b> ${data.name}</p>
+            <p><b>Age:</b> ${data.age}</p>
+          </div>
+        </body>
+        </html>
+      `);
+      res.end();
+    });
+  }
+});
+
+server.listen(8080, () => {
+  console.log("Server running at http://localhost:8080");
+});
+Run:
+node server.js
+8. Write a program to create a registration form and display the submitted information on the next page.
+Registration Form with Redirect to Result Page
+Create form2.html:
+<!DOCTYPE html>
+<html>
+<head><title>Registration Form</title></head>
+<body>
+  <h2>Registration Form</h2>
+  <form action="/submit" method="POST">
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="email" name="email"><br><br>
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>
+Create result.html:
+<!DOCTYPE html>
+<html>
+<head><title>Result</title></head>
+<body>
+  <h1>Submitted Data:</h1>
+  <p id="data"></p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    const email = params.get("email");
+    document.getElementById("data").innerText = `Name: ${name}, Email: ${email}`;
+  </script>
+</body>
+</html>
+Create form_Routing.js:
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const querystring = require('querystring');
+
+const form_Routing = http.createServer((req, res) => {
+  if (req.url === '/' && req.method === 'GET') {
+    const filePath = path.join(__dirname, 'form2.html');
+    fs.readFile(filePath, (err, content) => {
+      if (err) {
+        res.writeHead(500, {'Content-Type': 'text/plain'});
+        res.end('Server Error');
+      } else {
+        res.writeHead(200, {'Content-Type': 'text/html'});
+        res.end(content);
+      }
+    });
+  }
+  else if (req.url === '/submit' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      const parsedData = querystring.parse(body);
+      const { name, email } = parsedData;
+      res.writeHead(302, {
+        Location: `/result?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`
+      });
+      res.end();
+    });
+  }
+  else if (req.url.startsWith('/result') && req.method === 'GET') {
+    const filePath = path.join(__dirname, 'result.html');
+    fs.readFile(filePath, (err, content) => {
+      if (err) {
+        res.writeHead(500, {'Content-Type': 'text/plain'});
+        res.end('Server Error');
+      } else {
+        res.writeHead(200, {'Content-Type': 'text/html'});
+        res.end(content);
+      }
+    });
+  }
+  else {
+    res.writeHead(404, {'Content-Type': 'text/plain'});
+    res.end('404 Not Found');
+  }
+});
+
+form_Routing.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
+Run:  node form_Routing.js
+
+
+Assignment - 7 Express JS 
+1. Write a program to demonstrate a third party module (express).
+Create Folder
+Inside main folder create:
+Assignment7
+Q1 — Basic Express Server
+
+Create File
+Inside Assignment7 create: basic_express.js
+const express = require('express');
+const app = express();
+
+const port = 5000;
+
+app.get('/', (req, res) => {
+    res.send('Hello World!');
+});
+
+app.get('/about', (req, res) => {
+    res.send('This is the about page');
+});
+
+app.get('/contact', (req, res) => {
+    res.send('This is the contact page');
+});
+
+app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+});
+In terminal: node basic_express.js
+
+Q2 — Routing Multiple HTML Pages 
+Create Folder Structure
+Inside Assignment7 create: 
+views
+public
+Create Files
+Inside views:
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ 
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>Maanya's Home Page</h1>
+</body>
+</html>
+
+about.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ 
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>Maanya's About Page</h1>
+</body>
+</html>
+
+
+contact.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>Maanya's Contact Page</h1>
+</body>
+</html>
+
+Inside public:
+style.css
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+nav {
+    background-color: black;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+routing_express.js 
+const express = require('express');
+const path = require('path');
+
+const app = express();
+const port = 3000;
+
+app.use(express.static('public'));
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'index.html'));
+});
+
+app.get('/about', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'about.html'));
+});
+
+app.get('/contact', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'contact.html'));
+});
+
+app.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}`);
+});
+Run: node routing_express.js
+#Write a program to create a registration form and display the submitted information on the page using express.
+app.js
+const express = require('express');
+const path = require('path');
+const app = express();
+const port = 8080;
+// Middleware to read form data
+app.use(express.urlencoded({ extended: true }));
+// Route to show form
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'form.html'));
+});
+// Route to handle form submission
+app.post('/submit', (req, res) => {
+	const { name, email } = req.body;
+	res.send(`
+        <h2>Registration Successful</h2>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Email:</b> ${email}</p>
+        <p><b>Password:</b> Successfully received (hidden for security)</p>
+	`);
+});
+// Start server
+app.listen(port, () => {
+	console.log(`Server running at http://localhost:${port}`);
+});
+ 
+views/form.html
+ 
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Registration Form</title>
+</head>
+<body>
+<h2>Registration Form</h2>
+<form action="/submit" method="POST">
+	Name: <input type="text" name="name"><br><br>
+	Email: <input type="email" name="email"><br><br>
+   Password: <input type="password" name="password"><br><br>
+	<button type="submit">Register</button>
+</form>
+</body>
+</html>
+#Create a small Website that following pages - Home, About, Services, Contact, Gallery
+style.css 
+body {
+	font-family: Arial;
+	text-align: center;
+}
+nav {
+	background-color: #333;
+	padding: 10px;
+}
+nav a {
+	color: white;
+	margin: 10px;
+	text-decoration: none;
+} 
+nav a:hover {
+	color: yellow;
+}
+ 
+app.js
+const express = require('express');
+const path = require('path');
+const app = express();
+const port = 3000;
+// Serve static files
+app.use(express.static('public'));
+// Routes
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'index.html'));
+});
+app.get('/about', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'about.html'));
+});
+ 
+app.get('/services', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'services.html'));
+});
+app.get('/contact', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'contact.html'));
+});
+app.get('/gallery', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'gallery.html'));
+});
+// Start server
+app.listen(port, () => {
+	console.log(`Server running at http://localhost:${port}`);
+});
+ 
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/services">Services</a>
+	<a href="/gallery">Gallery</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>Welcome to My Website</h1>
+<p>This website showcases our company and the services we offer. Explore the pages to learn more about us.</p>
+</body>
+</html>
+ 
+about.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ 
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/services">Services</a>
+	<a href="/gallery">Gallery</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>About Us</h1>
+<p>We are a small web development company dedicated to creating responsive and user-friendly websites for clients worldwide.</p>
+</body>
+</html>
+ 
+Services.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Services</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ 
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/services">Services</a>
+	<a href="/gallery">Gallery</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>Our Services</h1>
+<p>We provide web design, development, and maintenance services. Our focus is on delivering high-quality websites that meet client needs.</p>
+</body>
+</html>
+ 
+Gallery.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gallery</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ 
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/services">Services</a>
+	<a href="/gallery">Gallery</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>Gallery</h1>
+<p>Here are some screenshots of websites we have created for our clients. Each project is tailored to meet specific requirements.</p>
+</body>
+</html>
+ 
+contact.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ 
+<nav>
+	<a href="/">Home</a>
+	<a href="/about">About</a>
+	<a href="/services">Services</a>
+	<a href="/gallery">Gallery</a>
+	<a href="/contact">Contact</a>
+</nav>
+<h1>Contact Us</h1>
+<p>Have questions or want to work with us? Email us at info@example.com or call +123-456-7890.</p>
+</body>
+</html>
+#Find MongoDB 
+Final path will look like:
+C:\Program Files\MongoDB\Server\8.0\bin
+Inside you should see:
+mongod.exe
+mongosh.exe
+Open NEW CMD.
+Run: mongod
+Download: MongoDB Shell Download Page
+Open NEW CMD.
+Run: mongosh
+Create folder Assignment8
+Open this folder in VS Code.
+STEP 1 — INITIALIZE NODE PROJECT
+Open terminal inside VS Code.
+npm init -y
+npm install express mongodb body-parser
+
+PRACTICAL 1 — INSERT ONE DOCUMENT 
+CREATE FILE
+insert.js
+const { MongoClient } = require('mongodb');
+
+const url = 'mongodb://localhost:27017';
+const client = new MongoClient(url);
+
+const dbName = 'inventoryDB';
+
+async function main() {
+
+    try {
+
+        await client.connect();
+
+        console.log('Successfully connected to MongoDB');
+
+        const db = client.db(dbName);
+
+        const collection = db.collection('helloNode');
+
+        const singleDoc = {
+            name: "Wireless Mouse",
+            price: 25.99,
+            category: "Electronics"
+        };
+
+        const insertOneResult = await collection.insertOne(singleDoc);
+
+        console.log('Inserted document ID:', insertOneResult.insertedId);
+
+    } catch (error) {
+
+        console.error('An error occurred:', error);
+
+    } finally {
+
+        await client.close();
+
+    }
+}
+
+main();
+
+Run: node insert.js
+
+PRACTICAL 2 — INSERT DATA USING HTML FORM 
+
+CREATE FILE
+form.html
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Insert Data</title>
+</head>
+
+<body>
+
+    <h1>Insert Data into MongoDB</h1>
+
+    <form action="/submit" method="POST">
+
+        <div>
+            <label>Name:</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Age:</label>
+            <input type="number" name="age" required>
+        </div>
+
+        <br>
+
+        <div>
+            <textarea
+                name="address"
+                rows="4"
+                cols="30"
+                placeholder="Enter Address"
+                required></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</body>
+</html>
+
+formApp.js
+
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+const app = express();
+
+const url = 'mongodb://localhost:27017';
+
+const client = new MongoClient(url);
+
+const dbName = 'inventoryDB';
+
+app.use(express.urlencoded({ extended: true }));
+
+
+app.get('/', (req, res) => {
+
+    res.sendFile(path.join(__dirname, 'form.html'));
+
+});
+
+
+app.post('/submit', async (req, res) => {
+
+    try {
+
+        const db = client.db(dbName);
+
+        const collection = db.collection('users');
+
+        const userData = {
+
+            name: req.body.username,
+
+            age: parseInt(req.body.age),
+
+            address: req.body.address,
+
+            submittedAt: new Date()
+
+        };
+
+        await collection.insertOne(userData);
+
+        res.send(`
+            <h1>Data Saved Successfully!</h1>
+            <a href="/">Go Back</a>
+        `);
+
+    } catch (err) {
+
+        console.error(err);
+
+        res.send('Error saving data');
+
+    }
+
+});
+
+
+async function startServer() {
+
+    try {
+
+        await client.connect();
+
+        console.log('Connected to MongoDB');
+
+        app.listen(3000, () => {
+
+            console.log('Server running at http://localhost:3000');
+
+        });
+
+    } catch (err) {
+
+        console.error(err);
+
+    }
+
+}
+
+startServer();
+
+Run: node formApp.js
+
+PRACTICAL 3 — DISPLAY RECORDS IN TABLE 
+tableApp.js
+
+const express = require('express');
+
+const { MongoClient } = require('mongodb');
+
+const app = express();
+
+const port = 7000;
+
+const uri = 'mongodb://127.0.0.1:27017/';
+
+const client = new MongoClient(uri);
+
+let db;
+
+
+async function connectDB() {
+
+    try {
+
+        await client.connect();
+
+        db = client.db('inventoryDB');
+
+        console.log('MongoDB Connected');
+
+    } catch (err) {
+
+        console.error(err);
+
+    }
+
+}
+
+
+app.get('/records', async (req, res) => {
+
+    try {
+
+        const collection = db.collection('users');
+
+        const records = await collection.find({}).toArray();
+
+        let html = `
+            <h1>All Records</h1>
+
+            <table border="1" cellpadding="10">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Address</th>
+                </tr>
+        `;
+
+        records.forEach(record => {
+
+            html += `
+                <tr>
+                    <td>${record._id}</td>
+                    <td>${record.name}</td>
+                    <td>${record.age}</td>
+                    <td>${record.address}</td>
+                </tr>
+            `;
+
+        });
+
+        html += `</table>`;
+
+        res.send(html);
+
+    } catch (err) {
+
+        console.error(err);
+
+        res.send('Error fetching records');
+
+    }
+
+});
+
+
+connectDB().then(() => {
+
+    app.listen(port, () => {
+
+        console.log(`Server running at http://localhost:${port}/records`);
+
+    });
+
+});
+
+Run: node tableApp.js
+
+PRACTICAL 4 — FULL CRUD OPERATIONS 
+
+crudApp.js
+
+const express = require('express');
+
+const bodyParser = require('body-parser');
+
+const { MongoClient, ObjectId } = require('mongodb');
+
+const app = express();
+
+const port = 8000;
+
+const uri = 'mongodb://localhost:27017/';
+
+const client = new MongoClient(uri);
+
+let db;
+
+
+async function connectDB() {
+
+    try {
+
+        await client.connect();
+
+        db = client.db('inventoryDB');
+
+        console.log('Connected to MongoDB');
+
+    } catch (err) {
+
+        console.error(err);
+
+    }
+
+}
+
+connectDB();
+
+app.use(bodyParser.urlencoded({ extended: true }));
+
+
+app.get('/', async (req, res) => {
+
+    const collection = db.collection('Emp_Collection');
+
+    const records = await collection.find({}).toArray();
+
+    let rows = records.map(record => `
+
+        <tr>
+
+            <form action="/edit" method="POST">
+
+                <td>
+                    <input type="text" name="empId" value="${record.empId}">
+                </td>
+
+                <td>
+                    <input type="text" name="name" value="${record.name}">
+                </td>
+
+                <td>
+                    <input type="number" name="salary" value="${record.salary}">
+                </td>
+
+                <td>
+
+                    <input type="hidden" name="mongoId" value="${record._id}">
+
+                    <button type="submit">Update</button>
+
+                </td>
+
+            </form>
+
+            <td>
+
+                <form action="/delete" method="POST">
+
+                    <input type="hidden" name="mongoId" value="${record._id}">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+    `).join('');
+
+
+    res.send(`
+
+        <h2>Add Employee</h2>
+
+        <form action="/insert" method="POST">
+
+            <input type="text" name="empId" placeholder="Employee ID" required>
+
+            <input type="text" name="name" placeholder="Name" required>
+
+            <input type="number" name="salary" placeholder="Salary" required>
+
+            <button type="submit">Add Employee</button>
+
+        </form>
+
+        <br><br>
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Emp ID</th>
+                <th>Name</th>
+                <th>Salary</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+
+            ${rows}
+
+        </table>
+
+    `);
+
+});
+
+
+app.post('/insert', async (req, res) => {
+
+    const { empId, name, salary } = req.body;
+
+    const collection = db.collection('Emp_Collection');
+
+    await collection.insertOne({
+
+        empId,
+        name,
+        salary: Number(salary)
+
+    });
+
+    res.redirect('/');
+
+});
+
+
+app.post('/edit', async (req, res) => {
+
+    const { mongoId, empId, name, salary } = req.body;
+
+    const collection = db.collection('Emp_Collection');
+
+    await collection.updateOne(
+
+        { _id: new ObjectId(mongoId) },
+
+        {
+            $set: {
+                empId,
+                name,
+                salary: Number(salary)
+            }
+        }
+
+    );
+
+    res.redirect('/');
+
+});
+
+
+app.post('/delete', async (req, res) => {
+
+    const { mongoId } = req.body;
+
+    const collection = db.collection('Emp_Collection');
+
+    await collection.deleteOne({
+
+        _id: new ObjectId(mongoId)
+
+    });
+
+    res.redirect('/');
+
+});
+
+
+app.listen(port, () => {
+
+    console.log(`Server running at http://localhost:${port}`);
+
+});
+
+Run: node crudApp.js
+
+PRACTICAL 5 — CRUD USING REST API 
+
+restApi.js 
+
+const express = require('express');
+
+const bodyParser = require('body-parser');
+
+const { MongoClient, ObjectId } = require('mongodb');
+
+const app = express();
+
+const port = 9000;
+
+const uri = 'mongodb://localhost:27017/';
+
+const client = new MongoClient(uri);
+
+let db;
+
+
+async function connectDB() {
+
+    try {
+
+        await client.connect();
+
+        db = client.db('inventoryDB');
+
+        console.log('Connected to MongoDB');
+
+    } catch (err) {
+
+        console.error(err);
+
+    }
+
+}
+
+connectDB();
+
+app.use(bodyParser.json());
+
+
+// CREATE
+app.post('/api/items', async (req, res) => {
+
+    const collection = db.collection('Emp_Collection');
+
+    const result = await collection.insertOne(req.body);
+
+    res.status(201).json(result);
+
+});
+
+
+// READ ALL
+app.get('/api/items', async (req, res) => {
+
+    const collection = db.collection('Emp_Collection');
+
+    const items = await collection.find().toArray();
+
+    res.json(items);
+
+});
+
+
+// READ ONE
+app.get('/api/items/:id', async (req, res) => {
+
+    try {
+
+        const collection = db.collection('Emp_Collection');
+
+        const item = await collection.findOne({
+
+            _id: new ObjectId(req.params.id)
+
+        });
+
+        res.json(item);
+
+    } catch (err) {
+
+        res.send('Invalid ID');
+
+    }
+
+});
+
+
+// UPDATE
+app.put('/api/items/:id', async (req, res) => {
+
+    try {
+
+        const collection = db.collection('Emp_Collection');
+
+        await collection.updateOne(
+
+            { _id: new ObjectId(req.params.id) },
+
+            { $set: req.body }
+
+        );
+
+        res.json({ message: 'Item Updated' });
+
+    } catch (err) {
+
+        res.send('Invalid ID');
+
+    }
+
+});
+
+
+// DELETE
+app.delete('/api/items/:id', async (req, res) => {
+
+    try {
+
+        const collection = db.collection('Emp_Collection');
+
+        await collection.deleteOne({
+
+            _id: new ObjectId(req.params.id)
+
+        });
+
+        res.json({ message: 'Item Deleted' });
+
+    } catch (err) {
+
+        res.send('Invalid ID');
+
+    }
+
+});
+
+
+app.listen(port, () => {
+
+    console.log(`Server running at http://localhost:${port}`);
+
+});
+
+Run: node restApi.js
+
+API ROUTES
+CREATE
+POST:       http://localhost:9000/api/items
+
+{
+  "name": "Laptop",
+  "price": 50000
+}
+
+GET
+http://localhost:9000/api/items 
+
+GET
+http://localhost:9000/api/items/id
+
+PUT
+http://localhost:9000/api/items/id
+
+{
+  "name": "Updated Laptop"
+}
+
+DELETE
+http://localhost:9000/api/items/id
+
+
+
+Assignment 9 — Express with Mongoose Connectivity 
+Open terminal:  mongod
+Create folder:  Assignment9
+npm init -y
+npm install express mongoose
+
+PRACTICAL 1
+DISPLAY EMPLOYEE DETAILS USING MONGOOSE
+displayApp.js
+
+const express = require("express");
+const mongoose = require("mongoose");
+const path = require("path");
+
+const app = express();
+
+const port = 3000;
+
+
+// MongoDB Connection
+mongoose.connect("mongodb://localhost:27017/EmployeeDB")
+
+.then(() => console.log("MongoDB Connected"))
+
+.catch(err => console.log(err));
+
+
+// Schema
+const empSchema = new mongoose.Schema({
+
+    empId: Number,
+
+    name: String,
+
+    salary: Number
+
+});
+
+
+// Model
+const Emp = mongoose.model("SalesEmp", empSchema, "SalesEmp");
+
+
+// Open HTML Page
+app.get("/", (req, res) => {
+
+    res.sendFile(path.join(__dirname, "index.html"));
+
+});
+
+
+// Fetch Employee Data
+app.get("/api/Employee", async (req, res) => {
+
+    try {
+
+        const data = await Emp.find();
+
+        res.json(data);
+
+    }
+
+    catch (err) {
+
+        console.error(err);
+
+        res.status(500).json({
+
+            error: "Failed to fetch data"
+
+        });
+
+    }
+
+});
+
+
+app.listen(port, () => {
+
+    console.log(`Server running at http://localhost:${port}`);
+
+});
+
+index.html
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Employee Details</title>
+
+</head>
+
+<body>
+
+    <h2>Employee Records</h2>
+
+    <table id="empTable" border="1" cellpadding="10">
+
+    </table>
+
+
+    <script>
+
+        fetch("/api/Employee")
+
+        .then(res => res.json())
+
+        .then(data => {
+
+            let tableHTML = `
+
+                <tr>
+
+                    <th>Emp ID</th>
+
+                    <th>Name</th>
+
+                    <th>Salary</th>
+
+                </tr>
+
+            `;
+
+
+            data.forEach(emp => {
+
+                tableHTML += `
+
+                    <tr>
+
+                        <td>${emp.empId}</td>
+
+                        <td>${emp.name}</td>
+
+                        <td>${emp.salary}</td>
+
+                    </tr>
+
+                `;
+
+            });
+
+            document.getElementById("empTable").innerHTML = tableHTML;
+
+        })
+
+        .catch(err => {
+
+            console.log(err);
+
+            document.getElementById("empTable").innerHTML =
+            "<tr><td>Error Loading Data</td></tr>";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+Run: node displayApp.js
+
+PRACTICAL 2
+INSERT STUDENT/EMPLOYEE DETAILS
+
+insertApp.js
+
+const express = require("express");
+
+const mongoose = require("mongoose");
+
+const path = require("path");
+
+const app = express();
+
+const port = 4000;
+
+
+app.use(express.json());
+
+app.use(express.urlencoded({ extended: true }));
+
+
+// MongoDB Connection
+mongoose.connect("mongodb://localhost:27017/EmployeeDB")
+
+.then(() => console.log("MongoDB Connected"))
+
+.catch(err => console.log(err));
+
+
+// Schema
+const empSchema = new mongoose.Schema({
+
+    empId: Number,
+
+    name: String,
+
+    salary: Number
+
+});
+
+
+// Model
+const Emp = mongoose.model("SalesEmp", empSchema, "SalesEmp");
+
+
+// Open HTML Page
+app.get("/", (req, res) => {
+
+    res.sendFile(path.join(__dirname, "insert.html"));
+
+});
+
+
+// Insert Employee
+app.post("/addEmployee", async (req, res) => {
+
+    try {
+
+        const { empId, name, salary } = req.body;
+
+        const newEmp = await Emp.create({
+
+            empId,
+
+            name,
+
+            salary
+
+        });
+
+        res.json({
+
+            message: "Employee Added Successfully",
+
+            data: newEmp
+
+        });
+
+    }
+
+    catch (err) {
+
+        res.status(500).send(err);
+
+    }
+
+});
+
+
+app.listen(port, () => {
+
+    console.log(`Server running at http://localhost:${port}`);
+
+});
+
+insert.html
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Insert Employee</title>
+
+</head>
+
+<body>
+
+    <h2>Add Employee</h2>
+
+    <form id="studentForm">
+
+        Employee ID:
+
+        <input type="text" id="empId" required>
+
+        <br><br>
+
+        Employee Name:
+
+        <input type="text" id="name" required>
+
+        <br><br>
+
+        Employee Salary:
+
+        <input type="text" id="salary" required>
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+
+    <h3 id="result"></h3>
+
+
+    <script>
+
+        document.getElementById("studentForm")
+
+        .addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const empId =
+            document.getElementById("empId").value;
+
+            const name =
+            document.getElementById("name").value;
+
+            const salary =
+            document.getElementById("salary").value;
+
+
+            fetch("/addEmployee", {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    empId,
+
+                    name,
+
+                    salary
+
+                })
+
+            })
+
+            .then(res => res.json())
+
+            .then(data => {
+
+                document.getElementById("result").innerText =
+
+                "Saved: " +
+
+                data.data.empId + " " +
+
+                data.data.name + " " +
+
+                data.data.salary;
+
+            })
+
+            .catch(err => console.log(err));
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+ Run: node insertApp.js
+
+
+PRACTICAL 3
+CRUD OPERATIONS USING MONGOOSE
+
+crudApp.js
+
+const express = require("express");
+
+const mongoose = require("mongoose");
+
+const path = require("path");
+
+const app = express();
+
+const port = 5000;
+
+
+app.use(express.json());
+
+app.use(express.urlencoded({ extended: true }));
+
+
+// MongoDB Connection
+mongoose.connect("mongodb://localhost:27017/EmployeeDB")
+
+.then(() => console.log("MongoDB Connected"))
+
+.catch(err => console.log(err));
+
+
+// Schema
+const empSchema = new mongoose.Schema({
+
+    empId: Number,
+
+    name: String,
+
+    salary: Number
+
+});
+
+
+// Model
+const Emp = mongoose.model("SalesEmp", empSchema, "SalesEmp");
+
+
+// Open HTML
+app.get("/", (req, res) => {
+
+    res.sendFile(path.join(__dirname, "crud.html"));
+
+});
+
+
+// CREATE
+app.post("/add", async (req, res) => {
+
+    const data = await Emp.create(req.body);
+
+    res.json(data);
+
+});
+
+
+// READ
+app.get("/employee", async (req, res) => {
+
+    const data = await Emp.find();
+
+    res.json(data);
+
+});
+
+
+// UPDATE
+app.put("/update/:id", async (req, res) => {
+
+    const id = req.params.id;
+
+    const updated = await Emp.findByIdAndUpdate(
+
+        id,
+
+        req.body,
+
+        { new: true }
+
+    );
+
+    res.json(updated);
+
+});
+
+
+// DELETE
+app.delete("/delete/:id", async (req, res) => {
+
+    const id = req.params.id;
+
+    await Emp.findByIdAndDelete(id);
+
+    res.json({
+
+        message: "Deleted Successfully"
+
+    });
+
+});
+
+
+app.listen(port, () => {
+
+    console.log(`Server running at http://localhost:${port}`);
+
+});
+
+
+crud.html
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Employee CRUD</title>
+
+</head>
+
+<body>
+
+    <h2>Employee CRUD</h2>
+
+
+    <input type="text" id="empId" placeholder="Employee ID">
+
+    <input type="text" id="name" placeholder="Employee Name">
+
+    <input type="text" id="salary" placeholder="Salary">
+
+    <button onclick="saveEmployee()">Save</button>
+
+
+    <h3>Employee List</h3>
+
+    <table border="1" cellpadding="10" id="table">
+
+    </table>
+
+
+    <script>
+
+        let editId = null;
+
+
+        function loadData() {
+
+            fetch("/employee")
+
+            .then(res => res.json())
+
+            .then(data => {
+
+                let html = `
+
+                    <tr>
+
+                        <th>Emp ID</th>
+
+                        <th>Name</th>
+
+                        <th>Salary</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                `;
+
+
+                data.forEach(s => {
+
+                    html += `
+
+                        <tr>
+
+                            <td>${s.empId}</td>
+
+                            <td>${s.name}</td>
+
+                            <td>${s.salary}</td>
+
+                            <td>
+
+                                <button
+                                onclick="deleteEmployee('${s._id}')">
+
+                                Delete
+
+                                </button>
+
+
+                                <button
+
+                                onclick="editEmployee(
+                                '${s._id}',
+                                '${s.name}',
+                                '${s.salary}',
+                                '${s.empId}'
+                                )">
+
+                                Edit
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                });
+
+                document.getElementById("table").innerHTML = html;
+
+            });
+
+        }
+
+
+        function saveEmployee() {
+
+            const empId =
+            document.getElementById("empId").value;
+
+            const name =
+            document.getElementById("name").value;
+
+            const salary =
+            document.getElementById("salary").value;
+
+
+            if (editId) {
+
+                fetch("/update/" + editId, {
+
+                    method: "PUT",
+
+                    headers: {
+
+                        "Content-Type": "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        empId,
+
+                        name,
+
+                        salary
+
+                    })
+
+                })
+
+                .then(() => {
+
+                    editId = null;
+
+                    clearForm();
+
+                    loadData();
+
+                });
+
+            }
+
+            else {
+
+                fetch("/add", {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type": "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        empId,
+
+                        name,
+
+                        salary
+
+                    })
+
+                })
+
+                .then(() => {
+
+                    clearForm();
+
+                    loadData();
+
+                });
+
+            }
+
+        }
+
+
+        function deleteEmployee(id) {
+
+            fetch("/delete/" + id, {
+
+                method: "DELETE"
+
+            })
+
+            .then(() => loadData());
+
+        }
+
+
+        function editEmployee(_id, name, salary, empId) {
+
+            document.getElementById("empId").value = empId;
+
+            document.getElementById("name").value = name;
+
+            document.getElementById("salary").value = salary;
+
+            editId = _id;
+
+        }
+
+
+        function clearForm() {
+
+            document.getElementById("empId").value = "";
+
+            document.getElementById("name").value = "";
+
+            document.getElementById("salary").value = "";
+
+        }
+
+
+        loadData();
+
+    </script>
+
+</body>
+
+</html>
+
+Run: node crudApp.js
